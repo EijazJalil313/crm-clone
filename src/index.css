@@ -1,0 +1,29 @@
+@import "shadcn/tailwind.css";         /* must be last */
+@import "@fontsource-variable/geist";  /* optional */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  @font-face {
+    font-family: 'Montserrat';
+    font-style: Regular;
+    font-weight: 400;
+    font-display: swap;
+    src: url('./assets/fonts/Montserrat-Regular.ttf') format('truetype');
+  }
+  @font-face {
+    font-family: 'Montserrat';
+    font-style: SemiBold;
+    font-weight: 600;
+    font-display: swap;
+    src: url('./assets/fonts/Montserrat-SemiBold.ttf') format('truetype');
+  }
+  @font-face {
+    font-family: 'Montserrat';
+    font-style: Bold;
+    font-weight: 700;
+    font-display: swap;
+    src: url('./assets/fonts/Montserrat-Bold.ttf') format('truetype');
+  }
+}
