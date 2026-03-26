@@ -1,1 +1,65 @@
-{}
+{
+  "users": [
+    {
+      "email": "eijazkhan9099@gmail.com",
+      "password": "1346778899089567669747",
+      "name": "eijazkhan9099",
+      "id": "gVKbwsYfstw"
+    },
+    {
+      "email": "eijazkhan9099@gmail.com",
+      "password": "101326",
+      "name": "eijaz",
+      "id": "ecV0EGpCYx4"
+    },
+    {
+      "email": "eijazkhan9099@gmail.com",
+      "password": "12345",
+      "name": "eijaz",
+      "id": "pEvmEEFMNWo"
+    },
+    {
+      "email": "eijazkhan9099@gmail.com",
+      "password": "101326Ez",
+      "name": "noman",
+      "id": "I5lMgC37_NE"
+    },
+    {
+      "email": "eijazkhan9099@gmail.com",
+      "password": "101325",
+      "name": "eijaz",
+      "id": "pnhDAVPuYsU"
+    },
+    {
+      "email": "ali@gmail.com",
+      "password": "101326Ex",
+      "name": "ali",
+      "id": "88HZOcEk8a4"
+    },
+    {
+      "email": "dilawarjalil02@gmail.com",
+      "password": "1111111",
+      "name": "dilawer",
+      "id": "jAhD4X9a0lA"
+    },
+    {
+      "email": "rehman@gmail.com",
+      "password": "123456",
+      "name": "rehman",
+      "id": "diy_la9yEAk"
+    },
+    {
+      "email": "raheem@gmail.com",
+      "password": "1234",
+      "name": "raheem",
+      "id": "VqrHMtt1WTA"
+    },
+    {
+      "email": "moosakhan033233@gmail.com",
+      "password": "12345678900",
+      "name": "moosa",
+      "id": "FUXKqd9oiic"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}
