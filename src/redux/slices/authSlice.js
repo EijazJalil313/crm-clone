@@ -1,15 +1,15 @@
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
-import { loginApi, signupApi } from '../../api/authApi';
+import * as authApi from '../../services/api/authApi';
 
 export const login = createAsyncThunk(
     'auth/login',
     async ({ email, password }, { rejectWithValue }) => {
         try {
-            const user = await loginApi(email, password);
-            if (!user) return rejectWithValue('Invalid credentials');
-            return user;
+            const user = await authApi.login(String(email || '').trim(), String(password || '').trim());
+            if (!user) return rejectWithValue('Invalid credentials')
+            return user
         } catch (err) {
-            return rejectWithValue(err.message || 'Network error');
+            return rejectWithValue(err.message || 'Network error')
         }
     }
 );
@@ -18,11 +18,10 @@ export const signup = createAsyncThunk(
     'auth/signup',
     async ({ email, password, name }, { rejectWithValue }) => {
         try {
-            const user = await signupApi(email, password, name)
+            const user = await authApi.signup(email, password, name)
             if (!user) return rejectWithValue('Signup failed')
             return user
         } catch (err) {
-            // map known error
             if (err.code === 'USER_EXISTS' || err.message?.includes('exists')) {
                 return rejectWithValue('User already exists')
             }

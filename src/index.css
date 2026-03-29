@@ -27,3 +27,30 @@
     src: url('./assets/fonts/Montserrat-Bold.ttf') format('truetype');
   }
 }
+
+body {
+  font-family: 'Montserrat', sans-serif;
+}
+
+:root {
+  --bg: #020817;
+  --surface: #1f124f;
+  --surface-light: #2e1c78;
+
+  --primary: #6366f1;
+  --primary-hover: #4f46e5;
+  --primary-active: #4338ca;
+
+  --text-primary: #ffffff;
+  --text-secondary: #cbd5f5;
+  --text-muted: #94a3b8;
+  --placeholder: #64748b;
+
+  --border: #3b2a85;
+  --success: #22c55e;
+  --warning: #f59e0b;
+  --danger: #ef4444;
+}
+
+/* Enforce placeholder color */
+input::placeholder, textarea::placeholder, select::placeholder { color: var(--placeholder) !important; opacity: 1 !important; }

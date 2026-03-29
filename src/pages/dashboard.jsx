@@ -1,55 +1,118 @@
 import React from 'react'
-import Sidebar from '../components/Sidebar'
-import Navbar from '../components/Navbar'
-import KpiCard from '../components/KpiCard'
-import ChartPlaceholder from '../components/ChartPlaceholder'
-import DataTable from '../components/DataTable'
-import { monthlyRevenue, customerGrowth, customers } from '../../lib/mockData'
+import Sidebar from '../components/layout/Sidebar'
+import Navbar from '../components/layout/Navbar'
+import PageHeader from '../components/layout/PageHeader'
+import KpiCard from '../components/pages/dashboard/KpiCard'
+import ChartPlaceholder from '../components/pages/dashboard/ChartPlaceholder'
+import { useEffect, useState } from 'react'
+import { getMonthlyRevenue, getCustomerGrowth } from '../services/api/customersApi'
+import { useDispatch, useSelector } from 'react-redux'
+import { fetchCustomers } from '../redux/slices/customersSlice'
+import { selectAllCustomers } from '../redux/slices/customersSlice'
+import { UserPlus, DollarSign, Percent, ShoppingCart } from 'lucide-react'
 
 export default function Dashboard() {
-    const kpis = [
-        { title: 'New Customers', value: 45, delta: '+12.5%' },
-        { title: 'Revenue', value: '$120,500', delta: '+8.2%' },
-        { title: 'Conversion Rate', value: '2%', delta: '-1.8%' },
-        { title: 'Avg. Deal Size', value: '$2,678', delta: '+3.1%' }
-    ]
+    // derived KPIs (computed from API data when available)
+    const computeKpis = (customersArr, monthlyRev, growth) => {
+        const revVals = (monthlyRev || []).map(d => Number(d.value || 0))
+        const revSum = revVals.reduce((s, v) => s + v, 0)
+        const last = revVals[revVals.length - 1] || 0
+        const prev = revVals[revVals.length - 2] || last || 1
+        const revDelta = prev ? (((last - prev) / Math.max(prev, 1)) * 100) : 0
+
+        const growthVals = (growth || []).map(d => Number(d.value || 0))
+        const latestGrowth = growthVals[growthVals.length - 1] || 0
+        const prevGrowth = growthVals[growthVals.length - 2] || latestGrowth || 1
+        const newCustomers = Math.max(0, Math.round(latestGrowth - prevGrowth)) || (customersArr || []).length
+        const newCustDelta = prevGrowth ? (((latestGrowth - prevGrowth) / Math.max(prevGrowth, 1)) * 100) : 0
+
+        const avgDeal = (customersArr && customersArr.length) ? Math.round(revSum / customersArr.length) : 0
+
+        return [
+            { title: 'New Customers', value: newCustomers, delta: `${newCustDelta >= 0 ? '+' : ''}${newCustDelta.toFixed(1)}%`, icon: <UserPlus size={18} /> },
+            { title: 'Revenue', value: `$${revSum.toLocaleString()}`, delta: `${revDelta >= 0 ? '+' : ''}${revDelta.toFixed(1)}%`, icon: <DollarSign size={18} /> },
+            { title: 'Conversion Rate', value: '2%', delta: '-1.8%', icon: <Percent size={18} /> },
+            { title: 'Avg. Deal Size', value: `$${avgDeal.toLocaleString()}`, delta: '+3.1%', icon: <ShoppingCart size={18} /> },
+        ]
+    }
 
     const columns = [
         { key: 'name', title: 'Name' },
         { key: 'revenue', title: 'Revenue' },
         { key: 'status', title: 'Status' }
     ]
+    const dispatch = useDispatch()
+    const customers = useSelector(selectAllCustomers)
+    const [monthlyRevenue, setMonthlyRevenue] = useState([])
+    const [customerGrowth, setCustomerGrowth] = useState([])
+    const [loading, setLoading] = useState(true)
+    const [error, setError] = useState(null)
+    const [sidebarOpen, setSidebarOpen] = useState(false)
+
+    useEffect(() => {
+        let mounted = true
+        let timer = null
+        async function load() {
+            if (!mounted) return
+            setLoading(true)
+            try {
+                // fetch customers via redux to keep global state in sync
+                const [rev, growth] = await Promise.all([
+                    getMonthlyRevenue(),
+                    getCustomerGrowth(),
+                ])
+                if (!mounted) return
+                dispatch(fetchCustomers())
+                setMonthlyRevenue(rev || [])
+                setCustomerGrowth(growth || [])
+                setError(null)
+            } catch (err) {
+                if (!mounted) return
+                setError(err.message || 'Failed to load data')
+            } finally {
+                if (!mounted) return
+                setLoading(false)
+            }
+        }
+
+        load()
+        // Poll every 10s for near-real-time updates
+        timer = setInterval(load, 10000)
+        return () => { mounted = false; if (timer) clearInterval(timer) }
+    }, [])
 
     return (
-        <div className="min-h-screen bg-[#071025] text-white font-sans">
+        <div className="min-h-screen bg-[#020817] text-white font-sans">
             <div className="flex">
-                <Sidebar />
-                <div className="flex-1">
-                    <Navbar />
+                <Sidebar open={sidebarOpen} onClose={() => setSidebarOpen(false)} />
+                <div className="flex-1 border-l border-white/10 min-w-0 md:ml-0">
+                    <Navbar onMenuClick={() => setSidebarOpen(true)} />
                     <main className="p-6">
-                        <h1 className="text-2xl font-bold mb-4">Dashboard</h1>
-                        <p className="text-sm text-gray-300 mb-6">Here's a snapshot of your business performance.</p>
+                        <PageHeader
+                            title="Dashboard"
+                            description="Here's a snapshot of your business performance."
+                            className="mb-6"
+                        />
 
                         <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
-                            {kpis.map(k => <KpiCard key={k.title} title={k.title} value={k.value} delta={k.delta} />)}
+                            {computeKpis(customers, monthlyRevenue, customerGrowth).map(k => (
+                                <KpiCard key={k.title} title={k.title} value={k.value} delta={k.delta} icon={k.icon} />
+                            ))}
                         </div>
 
                         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                             <div>
                                 <div className="mb-3 text-sm text-gray-300">Monthly Revenue</div>
-                                <ChartPlaceholder data={monthlyRevenue} height={220} />
+                                <ChartPlaceholder data={monthlyRevenue} height={320} type="bar" />
                             </div>
 
                             <div>
                                 <div className="mb-3 text-sm text-gray-300">Customer Growth</div>
-                                <ChartPlaceholder data={customerGrowth} height={220} />
+                                <ChartPlaceholder data={customerGrowth} height={320} type="line" />
                             </div>
                         </div>
 
-                        <div className="mt-6">
-                            <h2 className="text-lg font-semibold mb-3">Customers</h2>
-                            <DataTable rows={customers} columns={columns} />
-                        </div>
+                        {/* Customers table moved to Customers page */}
                     </main>
                 </div>
             </div>

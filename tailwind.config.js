@@ -7,14 +7,24 @@ export default {
     theme: {
         extend: {
             colors: {
-                primary: "var(--primary)",
-                "primary-foreground": "var(--primary-foreground)",
-                secondary: "var(--secondary)",
-                "secondary-foreground": "var(--secondary-foreground)",
-                destructive: "var(--destructive)",
-                "destructive-foreground": "var(--destructive-foreground)",
-                muted: "var(--muted)",
-                "muted-foreground": "var(--muted-foreground)",
+                bg: '#291866',
+                surface: '#1f124f',
+                surfaceLight: '#2e1c78',
+
+                primary: '#6366f1',
+                'primary-hover': '#4f46e5',
+                'primary-active': '#4338ca',
+
+                'text-primary': '#ffffff',
+                'text-secondary': '#cbd5f5',
+                'text-muted': '#94a3b8',
+                placeholder: '#64748b',
+
+                border: '#3b2a85',
+
+                success: '#22c55e',
+                warning: '#f59e0b',
+                danger: '#ef4444',
             },
             fontFamily: {
                 montserrat: ['Montserrat', 'sans-serif'],

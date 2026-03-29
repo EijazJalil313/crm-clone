@@ -59,7 +59,248 @@
       "password": "12345678900",
       "name": "moosa",
       "id": "FUXKqd9oiic"
+    },
+    {
+      "email": "kumar@gmail.com",
+      "password": "1013",
+      "name": "admin",
+      "id": "I2-wpWHInhg"
+    },
+    {
+      "email": "qasim@gmail.com",
+      "password": "101326",
+      "name": "qasim",
+      "id": "cfknKDFwA8s"
+    },
+    {
+      "email": "aksam@gmail.com",
+      "password": "101326Ez",
+      "name": "aksam",
+      "id": "wHVSOcz87lA"
+    },
+    {
+      "email": "kumar1@gmail.com",
+      "password": "101326",
+      "name": "kumar1",
+      "id": "LODgoV9UJic"
     }
   ],
-  "$schema": "./node_modules/json-server/schema.json"
+  "customers": [
+    {
+      "id": "3",
+      "name": "eijaz",
+      "email": "eijazkhan9099@gmail.com",
+      "company": "Datalytics",
+      "createdAt": "2023-04-01",
+      "revenue": 27000,
+      "status": "Active"
+    },
+    {
+      "id": "4",
+      "name": "Patricia Miller",
+      "email": "patricia.m@visionary.com",
+      "company": "Visionary",
+      "createdAt": "2023-03-30",
+      "revenue": 15000,
+      "status": "Active"
+    },
+    {
+      "id": "5",
+      "name": "Samuel Green",
+      "email": "sam.green@solutions.io",
+      "company": "Solutions.io",
+      "createdAt": "2023-03-10",
+      "revenue": 21000,
+      "status": "Lead"
+    },
+    {
+      "id": "6",
+      "name": "Jane Smith",
+      "email": "jane.smith@techcorp.com",
+      "company": "TechCorp",
+      "createdAt": "2023-02-20",
+      "revenue": 38000,
+      "status": "Active"
+    },
+    {
+      "id": "7",
+      "name": "David Wilson",
+      "email": "david.wilson@nexgen.com",
+      "company": "NexGen",
+      "createdAt": "2023-01-25",
+      "revenue": 29000,
+      "status": "Active"
+    }
+  ],
+  "contacts": [
+    {
+      "id": "1",
+      "customerId": 2,
+      "name": "Jennifer Parker",
+      "email": "j.parker@quantumleap.com",
+      "phone": "555-0101",
+      "role": "Decision Maker",
+      "tags": ["High Priority", "Follow-up"],
+      "createdAt": "2023-06-05"
+    },
+    {
+      "id": "2",
+      "customerId": 3,
+      "name": "Michael Brown",
+      "email": "m.brown@datalytics.com",
+      "phone": "555-0102",
+      "role": "Operations Lead",
+      "tags": ["Technical"],
+      "createdAt": "2023-04-10"
+    },
+    {
+      "customerId": 5,
+      "name": "Eijaz Jalil",
+      "email": "eijazkhan9099@gmail.com",
+      "phone": "03191986216",
+      "role": "fojfajlkfja",
+      "tags": ["Data", "Analytics"],
+      "createdAt": "2026-03-29T15:41:19.115Z",
+      "id": "LgbLZ96ZK8g"
+    },
+    {
+      "customerId": 4,
+      "name": "Eijaz Jalil",
+      "email": "eijazkhan9099@gmail.com",
+      "phone": "03191986216",
+      "role": "frontend developer",
+      "tags": ["Marketing", "Campaign"],
+      "createdAt": "2026-03-29T15:41:51.171Z",
+      "id": "fS4aWn_yPis"
+    },
+    {
+      "customerId": 4,
+      "name": "Eijaz Jalil",
+      "email": "eijazkhan9099@gmail.com",
+      "phone": "03191986216",
+      "role": "frontned develvoper",
+      "tags": ["Decision Maker", "High Priority"],
+      "createdAt": "2026-03-29T15:47:57.427Z",
+      "id": "BnPDj06HyfE"
+    }
+  ],
+  "monthlyRevenue": [
+    {
+      "id": "1",
+      "month": "Jan",
+      "value": 30000
+    },
+    {
+      "id": "2",
+      "month": "Feb",
+      "value": 35000
+    },
+    {
+      "id": "3",
+      "month": "Mar",
+      "value": 40000
+    },
+    {
+      "id": "4",
+      "month": "Apr",
+      "value": 42000
+    },
+    {
+      "id": "5",
+      "month": "May",
+      "value": 50000
+    },
+    {
+      "id": "6",
+      "month": "Jun",
+      "value": 55000
+    }
+  ],
+  "customerGrowth": [
+    {
+      "id": "1",
+      "month": "Jan",
+      "value": 120
+    },
+    {
+      "id": "2",
+      "month": "Feb",
+      "value": 128
+    },
+    {
+      "id": "3",
+      "month": "Mar",
+      "value": 140
+    },
+    {
+      "id": "4",
+      "month": "Apr",
+      "value": 145
+    },
+    {
+      "id": "5",
+      "month": "May",
+      "value": 160
+    },
+    {
+      "id": "6",
+      "month": "Jun",
+      "value": 178
+    }
+  ],
+  "reports": [
+    {
+      "id": "1",
+      "title": "Executive Overview",
+      "period": "Q1 2026",
+      "category": "Financial",
+      "description": "Revenue and growth summary for executive review.",
+      "totalRevenue": 348000,
+      "revenueDelta": "+12.4%",
+      "conversion": "2.8%",
+      "conversionDelta": "+0.6%",
+      "activeUsers": 1280,
+      "activeUsersDelta": "+9.2%",
+      "avgOrder": 248,
+      "avgOrderDelta": "+3.1%"
+    },
+    {
+      "id": "2",
+      "title": "Sales Pipeline",
+      "period": "Q1 2026",
+      "category": "Operations",
+      "description": "Lead-to-close analysis across enterprise and mid-market deals.",
+      "totalRevenue": 214000,
+      "revenueDelta": "+8.7%",
+      "conversion": "4.1%",
+      "conversionDelta": "+1.1%",
+      "activeUsers": 860,
+      "activeUsersDelta": "+5.8%",
+      "avgOrder": 316,
+      "avgOrderDelta": "+2.4%"
+    },
+    {
+      "id": "3",
+      "title": "Customer Retention",
+      "period": "March 2026",
+      "category": "Growth",
+      "description": "Cohort retention, repeat purchase, and expansion signals.",
+      "totalRevenue": 98000,
+      "revenueDelta": "+6.1%",
+      "conversion": "1.9%",
+      "conversionDelta": "+0.3%",
+      "activeUsers": 620,
+      "activeUsersDelta": "+4.5%",
+      "avgOrder": 174,
+      "avgOrderDelta": "+1.5%"
+    }
+  ],
+  "reportTrends": [
+    { "id": "1", "month": "Jan", "value": 72 },
+    { "id": "2", "month": "Feb", "value": 84 },
+    { "id": "3", "month": "Mar", "value": 96 },
+    { "id": "4", "month": "Apr", "value": 108 },
+    { "id": "5", "month": "May", "value": 118 },
+    { "id": "6", "month": "Jun", "value": 132 }
+  ]
 }
