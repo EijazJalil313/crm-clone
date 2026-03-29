@@ -10,6 +10,7 @@ import { Plus } from 'lucide-react'
 import { Button } from '../components/ui/button'
 import { CustomerEditModal, ContactModal } from '../components/pages/customers/CustomerModal'
 import { addContact, fetchContacts } from '../redux/slices/contactsSlice'
+import colors from '../theme/colors'
 
 export default function CustomersPage() {
   const dispatch = useDispatch()
@@ -53,10 +54,10 @@ export default function CustomersPage() {
   }, [dispatch])
 
   return (
-    <div className="min-h-screen bg-[#020817] text-white font-sans">
+    <div className="min-h-screen font-sans" style={{ backgroundColor: colors.app.background, color: colors.text.primary }}>
       <div className="flex">
         <Sidebar open={sidebarOpen} onClose={() => setSidebarOpen(false)} />
-        <div className="flex-1 border-l border-white/10 min-w-0 md:ml-0">
+        <div className="flex-1 min-w-0 md:ml-0" style={{ borderLeft: `1px solid ${colors.border.strong}` }}>
           <Navbar onMenuClick={() => setSidebarOpen(true)} />
           <main className="p-4 sm:p-6 lg:p-8">
             <PageHeader title="Customers" description="Manage your customer base." />
@@ -87,9 +88,9 @@ export default function CustomersPage() {
             {initialLoading ? (
               <CustomersList loading />
             ) : error ? (
-              <div className="rounded-lg border border-rose-500/20 bg-rose-500/10 p-6 text-sm text-rose-300">Error: {error}</div>
+              <div className="rounded-lg p-6 text-sm" style={{ border: '1px solid rgba(244, 63, 94, 0.20)', backgroundColor: 'rgba(244, 63, 94, 0.10)', color: '#fda4af' }}>Error: {error}</div>
             ) : filteredCustomers.length === 0 ? (
-              <div className="rounded-lg border border-white/10 bg-white/5 p-6 text-sm text-gray-300">
+              <div className="rounded-lg p-6 text-sm" style={{ border: `1px solid ${colors.border.strong}`, backgroundColor: 'rgba(255,255,255,0.05)', color: colors.text.secondary }}>
                 {searchTerm || statusFilter !== 'All'
                   ? 'No customers matched your search or filter.'
                   : 'No customers found.'}

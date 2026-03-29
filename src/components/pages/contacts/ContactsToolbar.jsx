@@ -1,4 +1,5 @@
 import React from 'react'
+import colors from '../../../theme/colors'
 
 export default function ContactsToolbar({ searchTerm, onSearchChange }) {
   return (
@@ -9,7 +10,8 @@ export default function ContactsToolbar({ searchTerm, onSearchChange }) {
           value={searchTerm}
           onChange={(event) => onSearchChange(event.target.value)}
           placeholder="Search contacts..."
-          className="h-10 w-full rounded-md border border-white/10 bg-transparent px-3 text-sm text-white placeholder:text-slate-500 outline-none transition-colors focus:border-white/20"
+          className="h-10 w-full rounded-md border px-3 text-sm outline-none transition-colors"
+          style={{ borderColor: colors.border.soft, backgroundColor: 'transparent', color: colors.text.primary }}
         />
       </div>
     </div>

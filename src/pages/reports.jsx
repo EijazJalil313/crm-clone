@@ -6,6 +6,7 @@ import { useDispatch, useSelector } from 'react-redux'
 import { fetchReports, selectAllReports, selectReportsError, selectReportsStatus } from '../redux/slices/reportsSlice'
 import { getMonthlyRevenue, getCustomerGrowth } from '../services/api/customersApi'
 import ChartPlaceholder from '../components/pages/dashboard/ChartPlaceholder'
+import colors from '../theme/colors'
 
 export default function ReportsPage() {
   const dispatch = useDispatch()
@@ -49,16 +50,16 @@ export default function ReportsPage() {
   }, [dispatch])
 
   return (
-    <div className="min-h-screen bg-[#020817] text-white font-sans">
+    <div className="min-h-screen font-sans" style={{ backgroundColor: colors.app.background, color: colors.text.primary }}>
       <div className="flex">
         <Sidebar open={sidebarOpen} onClose={() => setSidebarOpen(false)} />
-        <div className="flex-1 border-l border-white/10 min-w-0 md:ml-0">
+        <div className="flex-1 min-w-0 md:ml-0" style={{ borderLeft: `1px solid ${colors.border.strong}` }}>
           <Navbar onMenuClick={() => setSidebarOpen(true)} showSearch={false} showLogout />
 
           <main className="p-4 sm:p-6 lg:p-8">
             <PageHeader title="Reports" description="Track revenue, conversion, and overall performance with a compact executive view." />
             {error ? (
-              <div className="rounded-lg border border-rose-500/20 bg-rose-500/10 p-6 text-sm text-rose-300">
+              <div className="rounded-lg p-6 text-sm" style={{ border: '1px solid rgba(244, 63, 94, 0.20)', backgroundColor: 'rgba(244, 63, 94, 0.10)', color: '#fda4af' }}>
                 Error: {error}
               </div>
             ) : loading ? (
@@ -111,7 +112,7 @@ export default function ReportsPage() {
 
                     <div className="grid grid-cols-1 gap-3 lg:grid-cols-2">
                       {filteredReports.map((report) => (
-                        <article key={report.id} className="rounded-lg border border-white/10 bg-[#08142e]/70 p-4">
+                        <article key={report.id} className="rounded-lg border border-white/10 p-4" style={{ backgroundColor: 'rgba(8, 20, 46, 0.70)' }}>
                           <div className="flex items-start justify-between gap-3">
                             <div>
                               <h3 className="text-sm font-semibold text-white">{report.title}</h3>

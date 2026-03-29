@@ -7,6 +7,7 @@ import loginImg from '../assets/images/login.svg'
 import { useDispatch, useSelector } from 'react-redux'
 import { login } from '../redux/slices/authSlice'
 import AuthShell from '../components/pages/auth/AuthShell'
+import colors from '../theme/colors'
 
 export default function Login() {
     const [showPassword, setShowPassword] = useState(false)
@@ -43,37 +44,38 @@ export default function Login() {
                 }}
             >
                 <label className="block">
-                    <span className="text-sm text-gray-200 mb-1 block font-montserrat">Email</span>
+                    <span className="text-sm mb-1 block font-montserrat" style={{ color: colors.text.secondary }}>Email</span>
                     <div className="relative">
-                        <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"><User size={16} /></span>
+                        <span className="absolute left-3 top-1/2 -translate-y-1/2" style={{ color: colors.text.muted }}><User size={16} /></span>
                         <Input value={email} onChange={(e) => setEmail(e.target.value)} name="email" type="email" placeholder="you@example.com" className="pl-10 pr-3 text-sm bg-white/10 border-transparent focus-visible:ring-2 focus-visible:ring-transparent" />
                     </div>
                 </label>
 
                 <label className="block">
                     <div className="flex items-center justify-between">
-                        <span className="text-sm text-gray-200 mb-1 block font-montserrat">Password</span>
-                        <a href="#" className="text-sm text-[#E5E7EB] hover:underline font-montserrat">Forgot Password?</a>
+                        <span className="text-sm mb-1 block font-montserrat" style={{ color: colors.text.secondary }}>Password</span>
+                        <a href="#" className="text-sm hover:underline font-montserrat" style={{ color: colors.text.secondary }}>Forgot Password?</a>
                     </div>
 
                     <div className="relative">
-                        <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"><Lock size={16} /></span>
+                        <span className="absolute left-3 top-1/2 -translate-y-1/2" style={{ color: colors.text.muted }}><Lock size={16} /></span>
                         <Input
                             value={password}
                             onChange={(e) => setPassword(e.target.value)}
                             name="password"
                             type={showPassword ? 'text' : 'password'}
                             placeholder="password"
-                            className="pl-10 pr-10 placeholder-[#C7D2FE] text-sm bg-white/10 border-transparent focus-visible:ring-transparent"
+                            className="pl-10 pr-10 text-sm bg-white/10 border-transparent focus-visible:ring-transparent"
+                            style={{ ['--placeholder']: colors.text.muted }}
                         />
-                        <button type="button" aria-label="toggle password" onClick={() => setShowPassword((value) => !value)} className="absolute right-2 top-1/2 -translate-y-1/2 text-gray-300">
+                        <button type="button" aria-label="toggle password" onClick={() => setShowPassword((value) => !value)} className="absolute right-2 top-1/2 -translate-y-1/2" style={{ color: colors.text.secondary }}>
                             {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
                         </button>
                     </div>
                 </label>
 
                 <div className="flex items-center justify-between">
-                    <label className="flex items-center gap-2 text-sm text-gray-200 font-montserrat">
+                    <label className="flex items-center gap-2 text-sm font-montserrat" style={{ color: colors.text.secondary }}>
                         <input type="checkbox" checked={remember} onChange={(e) => setRemember(e.target.checked)} className="w-4 h-4 rounded bg-white/5" />
                         Remember Me
                     </label>
@@ -87,8 +89,9 @@ export default function Login() {
                             `w-full py-2.5 rounded-full font-semibold shadow-md transition-opacity disabled:opacity-70 disabled:cursor-not-allowed ` +
                             ((auth?.status === 'loading' || localLoading)
                                 ? 'bg-gray-600 text-white'
-                                : 'bg-[#f59e0b] text-white hover:opacity-95')
+                                : 'text-white hover:opacity-95')
                         }
+                        style={(auth?.status === 'loading' || localLoading) ? undefined : { backgroundColor: colors.brand.primary }}
                     >
                         {(auth?.status === 'loading' || localLoading) ? (
                             <span className="inline-flex items-center gap-2 font-montserrat">
@@ -99,23 +102,23 @@ export default function Login() {
                             'Sign In'
                         )}
                     </Button>
-                    {(submitError || auth?.error) && <div className="text-sm text-red-400 mt-2">{submitError || auth.error}</div>}
+                    {(submitError || auth?.error) && <div className="text-sm mt-2" style={{ color: colors.semantic.danger }}>{submitError || auth.error}</div>}
                 </div>
 
-                <div className="text-center text-sm text-gray-300 font-montserrat ">
-                    New on our Platform? <Link to="/signup" className="text-blue-300 hover:underline font-montserrat">Create an Account</Link>
+                <div className="text-center text-sm font-montserrat" style={{ color: colors.text.secondary }}>
+                    New on our Platform? <Link to="/signup" className="hover:underline font-montserrat" style={{ color: colors.brand.accentSoft }}>Create an Account</Link>
                 </div>
 
                 <div className="flex items-center gap-3 justify-center pt-2">
                     <div className="h-px bg-white/10 flex-1" />
-                    <span className="text-xs text-gray-300 font-montserrat">or</span>
+                    <span className="text-xs font-montserrat" style={{ color: colors.text.secondary }}>or</span>
                     <div className="h-px bg-white/10 flex-1" />
                 </div>
 
                 <div className="flex items-center justify-center gap-3">
                     <Share2 size={16} className='rounded-full bg-white/5 hover:bg-white/10 p-2' />
-                    <button type="button" className="p-2 rounded-full bg-white/5 hover:bg-white/10"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#000" /></svg></button>
-                    <button type="button" className="p-2 rounded-full bg-white/5 hover:bg-white/10"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#ff4b4b" /></svg></button>
+                    <button type="button" className="p-2 rounded-full bg-white/5 hover:bg-white/10"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill={colors.text.inverse} /></svg></button>
+                    <button type="button" className="p-2 rounded-full bg-white/5 hover:bg-white/10"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill={colors.semantic.danger} /></svg></button>
                 </div>
             </form>
         </AuthShell>

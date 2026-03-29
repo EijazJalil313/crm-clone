@@ -34,19 +34,22 @@ body {
 
 :root {
   --bg: #020817;
-  --surface: #1f124f;
-  --surface-light: #2e1c78;
+  --background: #020817;
+  --surface: #08142e;
+  --surface-light: #081224;
+  --surface-muted: #050c1a;
 
-  --primary: #6366f1;
-  --primary-hover: #4f46e5;
-  --primary-active: #4338ca;
+  --primary: #3679e3;
+  --primary-hover: #2f6cd1;
+  --primary-active: #2458b0;
 
   --text-primary: #ffffff;
-  --text-secondary: #cbd5f5;
+  --text-secondary: #cbd5e1;
   --text-muted: #94a3b8;
-  --placeholder: #64748b;
+  --placeholder: #94a3b8;
 
-  --border: #3b2a85;
+  --border: rgba(255, 255, 255, 0.10);
+  --border-soft: rgba(255, 255, 255, 0.06);
   --success: #22c55e;
   --warning: #f59e0b;
   --danger: #ef4444;

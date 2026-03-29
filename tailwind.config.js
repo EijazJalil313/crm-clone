@@ -1,3 +1,5 @@
+import colors from './src/theme/colors.js'
+
 /** @type {import('tailwindcss').Config} */
 export default {
     content: [
@@ -7,24 +9,24 @@ export default {
     theme: {
         extend: {
             colors: {
-                bg: '#291866',
-                surface: '#1f124f',
-                surfaceLight: '#2e1c78',
+                bg: colors.app.background,
+                surface: colors.app.surfaceElevated,
+                surfaceLight: colors.app.backgroundAlt,
 
-                primary: '#6366f1',
-                'primary-hover': '#4f46e5',
-                'primary-active': '#4338ca',
+                primary: colors.brand.primary,
+                'primary-hover': colors.brand.primaryHover,
+                'primary-active': colors.brand.primaryActive,
 
-                'text-primary': '#ffffff',
-                'text-secondary': '#cbd5f5',
-                'text-muted': '#94a3b8',
-                placeholder: '#64748b',
+                'text-primary': colors.text.primary,
+                'text-secondary': colors.text.secondary,
+                'text-muted': colors.text.muted,
+                placeholder: colors.text.muted,
 
-                border: '#3b2a85',
+                border: colors.border.strong,
 
-                success: '#22c55e',
-                warning: '#f59e0b',
-                danger: '#ef4444',
+                success: colors.semantic.success,
+                warning: colors.semantic.warning,
+                danger: colors.semantic.danger,
             },
             fontFamily: {
                 montserrat: ['Montserrat', 'sans-serif'],

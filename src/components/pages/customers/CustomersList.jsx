@@ -1,31 +1,32 @@
 import React from 'react'
 import { ArrowUpDown, BriefcaseBusiness, CalendarDays, Loader2, PencilLine, Trash2 } from 'lucide-react'
 import { formatDate, getInitials, statusStyles } from './customersUtils'
+import colors from '../../../theme/colors'
 
 function SkeletonBlock({ className = '' }) {
-  return <div className={`animate-pulse rounded-md bg-white/10 ${className}`} />
+  return <div className={`animate-pulse rounded-md ${className}`} style={{ backgroundColor: 'rgba(255,255,255,0.10)' }} />
 }
 
 export default function CustomersList({ customers, loading = false, onEditCustomer, onDeleteCustomer }) {
   if (loading) {
     return (
-      <div className="rounded-xl border border-white/10 bg-[#020817] p-4">
-        <div className="flex items-center justify-between rounded-lg border border-white/10 bg-white/5 px-4 py-3">
+      <div className="rounded-xl p-4" style={{ border: `1px solid ${colors.border.strong}`, backgroundColor: colors.app.background }}>
+        <div className="flex items-center justify-between rounded-lg px-4 py-3" style={{ border: `1px solid ${colors.border.strong}`, backgroundColor: 'rgba(255,255,255,0.05)' }}>
           <div className="flex items-center gap-3">
-            <div className="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-white/10">
-              <Loader2 size={16} className="animate-spin text-white" />
+            <div className="flex h-9 w-9 items-center justify-center rounded-full" style={{ border: `1px solid ${colors.border.strong}`, backgroundColor: 'rgba(255,255,255,0.10)' }}>
+              <Loader2 size={16} className="animate-spin" style={{ color: colors.text.primary }} />
             </div>
             <div>
-              <div className="text-sm font-medium text-white">Loading customers</div>
-              <div className="text-xs text-gray-400">Fetching the latest data</div>
+              <div className="text-sm font-medium" style={{ color: colors.text.primary }}>Loading customers</div>
+              <div className="text-xs" style={{ color: colors.text.muted }}>Fetching the latest data</div>
             </div>
           </div>
         </div>
 
-        <div className="mt-4 hidden overflow-hidden rounded-md border border-white/10 bg-[#020817] lg:block">
+        <div className="mt-4 hidden overflow-hidden rounded-md lg:block" style={{ border: `1px solid ${colors.border.strong}`, backgroundColor: colors.app.background }}>
           <div className="overflow-x-auto">
             <table className="min-w-full text-left">
-              <thead className="border-b border-white/10 bg-[#020817] text-xs uppercase tracking-wide text-gray-400">
+              <thead className="border-b text-xs uppercase tracking-wide" style={{ borderBottom: `1px solid ${colors.border.strong}`, backgroundColor: colors.app.background, color: colors.text.muted }}>
                 <tr>
                   <th className="px-3 py-3 font-medium">Customer</th>
                   <th className="px-3 py-3 font-medium">Status</th>
@@ -51,7 +52,7 @@ export default function CustomersList({ customers, loading = false, onEditCustom
 
         <div className="mt-4 grid gap-4 lg:hidden">
           {Array.from({ length: 3 }).map((_, index) => (
-            <div key={index} className="rounded-md border border-white/10 bg-[#020817] p-4">
+            <div key={index} className="rounded-md p-4" style={{ border: `1px solid ${colors.border.strong}`, backgroundColor: colors.app.background }}>
               <div className="flex items-start justify-between gap-3">
                 <div className="flex items-center gap-3">
                   <SkeletonBlock className="h-10 w-10 rounded-full" />
@@ -75,10 +76,10 @@ export default function CustomersList({ customers, loading = false, onEditCustom
 
   return (
     <>
-      <div className="hidden overflow-hidden rounded-md border border-white/10 bg-[#020817] lg:block">
+      <div className="hidden overflow-hidden rounded-md lg:block" style={{ border: `1px solid ${colors.border.strong}`, backgroundColor: colors.app.background }}>
         <div className="overflow-x-auto">
           <table className="min-w-full text-left">
-            <thead className="border-b border-white/10 bg-[#020817] text-xs uppercase tracking-wide text-gray-400">
+            <thead className="border-b text-xs uppercase tracking-wide" style={{ borderBottom: `1px solid ${colors.border.strong}`, backgroundColor: colors.app.background, color: colors.text.muted }}>
               <tr>
                 <th className="px-3 py-3 font-medium">
                   <div className="flex items-center gap-2">
@@ -108,12 +109,12 @@ export default function CustomersList({ customers, loading = false, onEditCustom
                 <tr key={customer.id} className="border-b border-white/5 hover:bg-white/[0.02]">
                   <td className="px-3 py-2.5">
                     <div className="flex items-center gap-2">
-                      <div className="flex h-8 w-8 items-center justify-center rounded-full border border-white/10 bg-white/10 text-[10px] font-semibold text-white">
+                      <div className="flex h-8 w-8 items-center justify-center rounded-full text-[10px] font-semibold" style={{ border: `1px solid ${colors.border.strong}`, backgroundColor: 'rgba(255,255,255,0.10)', color: colors.text.primary }}>
                         {getInitials(customer.name)}
                       </div>
                       <div>
-                        <div className="text-sm font-semibold text-white">{customer.name}</div>
-                        <div className="text-xs text-gray-400">{customer.email}</div>
+                        <div className="text-sm font-semibold" style={{ color: colors.text.primary }}>{customer.name}</div>
+                        <div className="text-xs" style={{ color: colors.text.muted }}>{customer.email}</div>
                       </div>
                     </div>
                   </td>
@@ -129,7 +130,8 @@ export default function CustomersList({ customers, loading = false, onEditCustom
                       <button
                         type="button"
                         onClick={() => onEditCustomer?.(customer)}
-                        className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-white/10 bg-white/5 text-gray-200 hover:bg-white/10 hover:text-white"
+                        className="inline-flex h-8 w-8 items-center justify-center rounded-md"
+                        style={{ border: `1px solid ${colors.border.strong}`, backgroundColor: 'rgba(255,255,255,0.05)', color: colors.text.secondary }}
                         aria-label={`Edit ${customer.name}`}
                       >
                         <PencilLine size={14} />
@@ -153,15 +155,15 @@ export default function CustomersList({ customers, loading = false, onEditCustom
 
       <div className="grid gap-4 lg:hidden">
         {customers.map((customer) => (
-          <div key={customer.id} className="rounded-md border border-white/10 bg-[#020817] p-4">
+          <div key={customer.id} className="rounded-md p-4" style={{ border: `1px solid ${colors.border.strong}`, backgroundColor: colors.app.background }}>
             <div className="flex items-start justify-between gap-3">
               <div className="flex items-center gap-3">
-                <div className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/10 text-xs font-semibold text-white">
+                <div className="flex h-10 w-10 items-center justify-center rounded-full text-xs font-semibold" style={{ border: `1px solid ${colors.border.strong}`, backgroundColor: 'rgba(255,255,255,0.10)', color: colors.text.primary }}>
                   {getInitials(customer.name)}
                 </div>
                 <div>
-                  <div className="font-semibold text-white">{customer.name}</div>
-                  <div className="text-sm text-gray-400">{customer.email}</div>
+                  <div className="font-semibold" style={{ color: colors.text.primary }}>{customer.name}</div>
+                  <div className="text-sm" style={{ color: colors.text.muted }}>{customer.email}</div>
                 </div>
               </div>
               <span className={`inline-flex rounded-full px-3 py-1 text-xs font-semibold ${statusStyles[customer.status] || 'bg-slate-500/15 text-slate-300 border border-slate-500/20'}`}>
@@ -170,13 +172,13 @@ export default function CustomersList({ customers, loading = false, onEditCustom
             </div>
 
             <div className="mt-4 grid grid-cols-2 gap-3 text-sm text-gray-300">
-              <div className="rounded-md border border-white/10 bg-[#020817] p-3">
-                <div className="mb-1 flex items-center gap-2 text-xs text-gray-500"><BriefcaseBusiness size={12} /> Company</div>
-                <div className="font-medium text-white">{customer.company}</div>
+              <div className="rounded-md p-3" style={{ border: `1px solid ${colors.border.strong}`, backgroundColor: colors.app.background }}>
+                <div className="mb-1 flex items-center gap-2 text-xs" style={{ color: colors.text.muted }}><BriefcaseBusiness size={12} /> Company</div>
+                <div className="font-medium" style={{ color: colors.text.primary }}>{customer.company}</div>
               </div>
-              <div className="rounded-md border border-white/10 bg-[#020817] p-3">
-                <div className="mb-1 flex items-center gap-2 text-xs text-gray-500"><CalendarDays size={12} /> Created</div>
-                <div className="font-medium text-white">{formatDate(customer.createdAt)}</div>
+              <div className="rounded-md p-3" style={{ border: `1px solid ${colors.border.strong}`, backgroundColor: colors.app.background }}>
+                <div className="mb-1 flex items-center gap-2 text-xs" style={{ color: colors.text.muted }}><CalendarDays size={12} /> Created</div>
+                <div className="font-medium" style={{ color: colors.text.primary }}>{formatDate(customer.createdAt)}</div>
               </div>
             </div>
 
@@ -184,14 +186,16 @@ export default function CustomersList({ customers, loading = false, onEditCustom
               <button
                 type="button"
                 onClick={() => onEditCustomer?.(customer)}
-                className="inline-flex items-center gap-2 rounded-md border border-white/10 bg-white/5 px-3 py-2 text-sm text-gray-200 hover:bg-white/10 hover:text-white"
+                className="inline-flex items-center gap-2 rounded-md px-3 py-2 text-sm"
+                style={{ border: `1px solid ${colors.border.strong}`, backgroundColor: 'rgba(255,255,255,0.05)', color: colors.text.secondary }}
               >
                 <PencilLine size={14} /> Edit
               </button>
               <button
                 type="button"
                 onClick={() => onDeleteCustomer?.(customer)}
-                className="inline-flex items-center gap-2 rounded-md border border-rose-500/20 bg-rose-500/10 px-3 py-2 text-sm text-rose-300 hover:bg-rose-500/20 hover:text-rose-200"
+                className="inline-flex items-center gap-2 rounded-md px-3 py-2 text-sm"
+                style={{ border: '1px solid rgba(244, 63, 94, 0.2)', backgroundColor: 'rgba(244, 63, 94, 0.10)', color: '#fda4af' }}
               >
                 <Trash2 size={14} /> Delete
               </button>

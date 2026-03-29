@@ -10,6 +10,7 @@ import { useDispatch, useSelector } from 'react-redux'
 import { fetchCustomers } from '../redux/slices/customersSlice'
 import { selectAllCustomers } from '../redux/slices/customersSlice'
 import { UserPlus, DollarSign, Percent, ShoppingCart } from 'lucide-react'
+import colors from '../theme/colors'
 
 export default function Dashboard() {
     // derived KPIs (computed from API data when available)
@@ -82,10 +83,10 @@ export default function Dashboard() {
     }, [])
 
     return (
-        <div className="min-h-screen bg-[#020817] text-white font-sans">
+        <div className="min-h-screen font-sans" style={{ backgroundColor: colors.app.background, color: colors.text.primary }}>
             <div className="flex">
                 <Sidebar open={sidebarOpen} onClose={() => setSidebarOpen(false)} />
-                <div className="flex-1 border-l border-white/10 min-w-0 md:ml-0">
+                <div className="flex-1 min-w-0 md:ml-0" style={{ borderLeft: `1px solid ${colors.border.strong}` }}>
                     <Navbar onMenuClick={() => setSidebarOpen(true)} />
                     <main className="p-6">
                         <PageHeader
@@ -102,12 +103,12 @@ export default function Dashboard() {
 
                         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                             <div>
-                                <div className="mb-3 text-sm text-gray-300">Monthly Revenue</div>
+                                <div className="mb-3 text-sm" style={{ color: colors.text.secondary }}>Monthly Revenue</div>
                                 <ChartPlaceholder data={monthlyRevenue} height={320} type="bar" />
                             </div>
 
                             <div>
-                                <div className="mb-3 text-sm text-gray-300">Customer Growth</div>
+                                <div className="mb-3 text-sm" style={{ color: colors.text.secondary }}>Customer Growth</div>
                                 <ChartPlaceholder data={customerGrowth} height={320} type="line" />
                             </div>
                         </div>
